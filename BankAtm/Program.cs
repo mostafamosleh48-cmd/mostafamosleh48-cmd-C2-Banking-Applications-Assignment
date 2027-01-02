@@ -26,15 +26,17 @@ while (remainingAttempts > 0)
 if (isAuthenticated)
 {
     decimal balance = 15000m;
-    int option;
-    bool isFinished = false;
-    decimal totalWithdrawal = 0m;
-    const int dailyWithdrawalLimit = 10000;
+    decimal openingBalance = balance;
+    int totalWithdrawal = 0;
+    int totalDeposited = 0;
     int available200Notes = 20;
     int available100Notes = 30;
+    const int dailyWithdrawalLimit = 10000;
     const int minimumWithdrawal = 100;
     const int maximumWithdrawal = 5000;
     const int maximumDeposit = 20000;
+    bool isFinished = false;
+    int option;
     while (!isFinished)
     {
         Console.WriteLine("1- Check your balance ");
@@ -159,6 +161,7 @@ if (isAuthenticated)
                 }
 
                 balance += depositTotal;
+                totalDeposited += depositTotal;
 
                 available200Notes += deposited200Notes;
                 available100Notes += deposited100Notes;
@@ -172,10 +175,34 @@ if (isAuthenticated)
 
 
                 break;
+
             case 4:
+            {
+                Console.WriteLine("\n===== SESSION SUMMARY =====");
+
+                Console.WriteLine($"Opening balance : {openingBalance:N2} EGP");
+                Console.WriteLine($"Total withdrawn : {totalWithdrawal:N2} EGP");
+                Console.WriteLine($"Total deposited : {totalDeposited:N2} EGP");
+                Console.WriteLine($"Final balance   : {balance:N2} EGP");
+
+                string balanceStatus;
+
+                if (balance > openingBalance)
+                    balanceStatus = "Increased";
+                else if (balance < openingBalance)
+                    balanceStatus = "Decreased";
+                else
+                    balanceStatus = "Unchanged";
+
+                Console.WriteLine($"Balance status  : {balanceStatus}");
+
+                Console.WriteLine("===========================");
                 Console.WriteLine("Thank you, Goodbye!");
+
                 isFinished = true;
                 break;
+            }
+
             default:
                 Console.WriteLine("Invalid option, please try again");
                 break;
